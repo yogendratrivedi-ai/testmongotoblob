@@ -1,0 +1,34 @@
+name: Hello World - Manual Trigger
+
+on:
+  workflow_dispatch:
+    inputs:
+      custom_message:
+        description: 'A custom message to print'
+        required: false
+        default: 'This is the default message'
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print Hello Message
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Print environment values
+        run: |
+          echo "==============================="
+          echo "Workflow Name : ${{ github.workflow }}"
+          echo "Repository    : ${{ github.repository }}"
+          echo "Branch        : ${{ github.ref_name }}"
+          echo "Run ID        : ${{ github.run_id }}"
+          echo "Triggered by  : ${{ github.actor }}"
+          echo "==============================="
+
+      - name: Print custom input
+        run: |
+          echo "Custom Message: ${{ github.event.inputs.custom_message }}"
